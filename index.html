@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Sushi Restaurant</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, #ff69b4, #ffb6c1); /* Pink gradient for Sakura theme */
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://via.placeholder.com/1920x300?text=Sakura+Blossoms') no-repeat center/cover; /* Replace with actual Sakura image */
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff1493; /* Deep pink hover */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://via.placeholder.com/1920x600?text=Sushi+Hero+Image') no-repeat center/cover; /* Replace with sushi image */
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 4em;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+        }
+
+        .cta-button {
+            background: #ff69b4;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #ff1493;
+        }
+
+        /* About Section */
+        #about {
+            padding: 60px 20px;
+            text-align: center;
+            background: #fff;
+        }
+
+        #about h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Menu Section */
+        #menu {
+            padding: 60px 20px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        #menu h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.8em;
+            margin: 0 0 10px;
+        }
+
+        .menu-item p {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .price {
+            font-size: 1.2em;
+            color: #ff69b4;
+            margin-top: 10px;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            padding: 60px 20px;
+            text-align: center;
+            background: #fff;
+        }
+
+        #gallery h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 60px 20px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background: #ff69b4;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        form button:hover {
+            background: #ff1493;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 3em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Sakura Sushi</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Sakura Sushi</h2>
+            <p>Experience the art of Japanese cuisine with a creative twist.</p>
+            <a href="#menu" class="cta-button">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>At Sakura Sushi, we blend traditional Japanese techniques with innovative flavors to create unforgettable dining experiences. Inspired by the beauty of cherry blossoms, our restaurant offers a serene ambiance and fresh, high-quality ingredients sourced daily.</p>
+        <p>Whether you're a sushi aficionado or new to Japanese cuisine, our menu caters to all tastes with creative rolls, sashimi, and more.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=California+Roll" alt="California Roll">
+                <h3>California Roll</h3>
+                <p>Crab, avocado, cucumber, wrapped in seaweed and rice.</p>
+                <span class="price">$12.99</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Spicy+Tuna+Roll" alt="Spicy Tuna Roll">
+                <h3>Spicy Tuna Roll</h3>
+                <p>Fresh tuna mixed with spicy mayo, cucumber, and sesame seeds.</p>
+                <span class="price">$14.99</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Sakura+Special" alt="Sakura Special">
+                <h3>Sakura Special</h3>
+                <p>Our signature roll with salmon, eel, and cherry blossom-inspired garnishes.</p>
+                <span class="price">$18.99</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Sashimi+Platter" alt="Sashimi Platter">
+                <h3>Sashimi Platter</h3>
+                <p>Assorted fresh fish slices served with wasabi and soy sauce.</p>
+                <span class="price">$24.99</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://via.placeholder.com/300x200?text=Sushi+1" alt="Sushi Dish 1">
+            <img src="https://via.placeholder.com/300x200?text=Sushi+2" alt="Sushi Dish 2">
+            <img src="https://via.placeholder.com/300x200?text=Restaurant+Interior" alt="Interior">
+            <img src="https://via.placeholder.com/300x200?text=Chef+at+Work" alt="Chef">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+        <p style="margin-top: 30px;">Address: 123 Sakura Street, Tokyo-inspired City<br>Phone: (123) 456-7890<br>Email: info@sakurasushi.com</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Sakura Sushi Restaurant. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
